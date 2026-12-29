@@ -15,3 +15,6 @@ out
 # Non-Next.js source material
 Mandate execution layer/
 feedback*.txt
+
+# Local browser verification artifacts
+.qa/

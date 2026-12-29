@@ -1,0 +1,89 @@
+import type { Metadata } from "next";
+import { Footer } from "../components/footer";
+import { Navigation } from "../components/navigation";
+
+export const metadata: Metadata = {
+  title: "Privacy — landing page data practices",
+  description:
+    "How this Mandate landing page handles local examples, analytics events and email confirmation requests.",
+  alternates: { canonical: "/privacy" },
+};
+
+export default function PrivacyPage() {
+  return (
+    <>
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+      <Navigation />
+      <main id="main-content" className="container document-main">
+        <span className="eyebrow">
+          <span />
+          PRIVACY / THIS LANDING PAGE
+        </span>
+        <h1>Your policy stays local.</h1>
+        <p className="document-lead">
+          This notice describes the behavior implemented in this landing
+          repository. The separate sandbox and external services have their own
+          data practices.
+        </p>
+        <h2>Interactive examples</h2>
+        <p>
+          Policy settings and sample agent requests remain in your browser’s
+          React state. They are not uploaded, stored in cookies or local
+          storage, included in analytics, or passed to the sandbox. Reloading
+          the page resets them.
+        </p>
+        <h2>Analytics events</h2>
+        <p>
+          No analytics provider is configured. The page emits name-only browser
+          events for page views, sandbox and documentation clicks, playground
+          interactions, copying examples and successful email confirmations. No
+          network request is made by this event implementation, and there are no
+          analytics identifiers or tracking cookies. It respects the browser’s
+          Do Not Track and Global Privacy Control signals.
+        </p>
+        <p>
+          These local events contain no email address, project summary, policy
+          configuration, wallet details or financial instructions. If a hosted
+          deployment adds analytics later, this notice must be updated to
+          describe that provider and its handling of event data.
+        </p>
+        <h2>Early-access form</h2>
+        <p>
+          Submitting the form sends your email and optional project description
+          and use-case category to the landing server and the configured Resend
+          email service. The server uses those details to send a confirmation
+          and request summary to your address. This implementation does not save
+          the form to a persistent lead database or notify the founders
+          automatically. Never include secrets, wallet details or sensitive
+          instructions.
+        </p>
+        <h2>Third-party connections</h2>
+        <p>
+          The page requests Instrument Sans and Geist Mono from Google Fonts;
+          those requests expose normal connection information such as your IP
+          address to that service. Opening the sandbox, GitHub or the maintainer
+          profile navigates to a separate service. The hosting platform and
+          email provider may retain operational logs under their own policies;
+          this repository does not configure their retention.
+        </p>
+        <h2>Questions and requests</h2>
+        <p>
+          Use the{" "}
+          <a
+            href="https://github.com/mayanksharma-eth"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            public maintainer profile
+          </a>{" "}
+          to find a contact channel. A dedicated privacy mailbox and
+          data-retention schedule are not published in this repository. Do not
+          post personal information in public issues.
+        </p>
+      </main>
+      <Footer />
+    </>
+  );
+}
