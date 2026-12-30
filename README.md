@@ -1,6 +1,6 @@
 # Mandate.fund
 
-The local Next.js landing site for Mandate: policy and execution infrastructure for AI agents operating on-chain. The public demonstration uses an Anvil fork of BNB Smart Chain with test funds. This repository does not contain the demo application, execution contracts, a published SDK or a live execution API.
+The Next.js landing site for Mandate: policy and execution infrastructure for AI agents operating on-chain. The public demonstration uses an Anvil fork of BNB Smart Chain with test funds. This repository does not contain the demo application, execution contracts, a published SDK. It connects to the live versioned sandbox API in the backend repository.
 
 ## Run
 
@@ -24,7 +24,7 @@ No new dependencies were added for the redesign. The page uses Next.js, React, T
 - `app/page.tsx`: landing composition, architecture, ecosystem, use cases, security and availability.
 - `app/components/`: navigation, interactive hero, risk scenarios, policy editor, code viewer, email form, footer and analytics hook.
 - `app/lib/policy.ts`: pure client-side evaluation with typed policies, requests and three presets.
-- `app/lib/examples.ts`: clearly labeled proposed SDK / REST interfaces and sample receipts.
+- `app/lib/examples.ts`: implemented SDK / REST contracts and clearly labeled sample receipts.
 - `app/lib/waitlist.ts`: form parsing, input validation and escaped confirmation email markup.
 - `app/api/waitlist/route.ts`: existing Resend confirmation flow, retaining email-only request compatibility.
 - `app/docs/`, `app/privacy/`, `app/terms/`: real local destinations for documentation and implementation-specific notices.
@@ -53,10 +53,9 @@ The form sends an email confirmation to the submitted address with an optional e
 
 ## Product truth and integration dependencies
 
-- The local policy evaluator is functional but illustrative. It cannot enforce on-chain permissions or revoke an external authorization.
-- The sample WBNB accounting uses a manually entered daily-spend total; no pricing feed, rolling ledger or asset valuation is connected.
-- Playground configuration is not transferred to the demo because no supported import contract is defined. Visitors are told to enter it again.
-- TypeScript, REST, policy JSON and receipt tabs are developer previews. The proposed USD fields do not imply a live valuation or execution service.
+- The hero and risk scenarios are illustrative. The policy playground creates a real, isolated backend session and displays actual decisions after handoff.
+- Caps use sold-token units; no pricing feed, rolling daily ledger or USD valuation is connected.
+- SDK and REST examples match the implemented v1 API. The TypeScript package remains private and unpublished.
 - Contract source, addresses, independently enforced fields, deployment networks, revocation behavior and independent audit must be supplied and verified before production claims are made.
 - The architecture distinguishes application-side checks from potential contract checks. No mainnet, guaranteed-price, guaranteed-execution or MEV-protection claim is made.
 - The system status section is availability information, not a live uptime monitor.
@@ -65,7 +64,7 @@ The form sends an email confirmation to the submitted address with an optional e
 
 ## Analytics
 
-No analytics provider exists in the project. `track()` dispatches a name-only `mandate:analytics` browser `CustomEvent`; it makes no network requests, sets no identifiers and respects Do Not Track / Global Privacy Control. A future approved provider can subscribe to this event. Events are:
+No external analytics provider is connected. `track()` dispatches a name-only `mandate:analytics` browser `CustomEvent`, sets no identifiers and respects Do Not Track / Global Privacy Control. Optional fixed-name backend counters require `NEXT_PUBLIC_MANDATE_ANALYTICS_ENABLED=true` and backend `MANDATE_ANALYTICS_ENABLED=true`; both are disabled on the public deployment. Events include:
 
 - `landing_page_view`
 - `hero_sandbox_click`
@@ -100,3 +99,15 @@ backends produce an actionable error, never a fabricated session.
 The developer API reference is generated from the backend OpenAPI contract:
 `node scripts/sync-api-reference.mjs ../Wallet-Guard/src/main/resources/static/developer-openapi.json`.
 The local SDK is in `../Wallet-Guard/sdk`; it is private and unpublished.
+
+
+## Public deployment verification
+
+Deployed through the existing GitHub/Vercel integration on 2026-12-30. The public
+landing-to-sandbox handoff and actual backend rejection were verified in Chrome.
+A public API/SDK integration test also settled a signed 0.02 BNB wrap and a
+0.01 WBNB→USDT swap on chain 31337, comparing receipt hashes and gas to private
+fork RPC. The first real policy decision took 3.9 seconds in that run. Full mobile
+visual review and extension-wallet signing were not performed.
+
+The backend's `docs/developer/LIVE_DEPLOYMENT.md` records tests and limitations.

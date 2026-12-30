@@ -168,7 +168,7 @@ export function DeveloperPlayground() {
         </aside>
       </div>
       <div className="developer-footer">
-        <p>Implemented backend contract · local SDK build · deployment configuration required.</p>
+        <p>Live fork sandbox API · local SDK build · scoped developer credentials required.</p>
         <div>
           <DocsLink className="text-link">
             Explore documentation <Icon name="arrow" size={14} />

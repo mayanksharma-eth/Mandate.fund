@@ -15,16 +15,24 @@ export default function DocsPage() {
       <span className="eyebrow"><span />DOCUMENTATION / GETTING STARTED</span>
       <h1>Start with the boundary.</h1>
       <p className="document-lead">Bring your agent and wallet. Reuse Mandate’s policy engine, simulation and execution services through a versioned API.</p>
-      <div className="notice"><p><strong>Fork sandbox:</strong> chain 31337, test funds only. The SDK is a local, unpublished package. Deploy and configure the updated backend before using its new endpoints.</p></div>
+      <div className="notice"><p><strong>Fork sandbox:</strong> chain 31337, test funds only. The SDK is a local, unpublished package. The API is live at demo.mandate.fund. Public onboarding needs no developer credential.</p></div>
       <nav className="doc-index" aria-label="Documentation contents"><a href="#quickstart">Quickstart</a><a href="#policy-model">Policies</a><a href="#execution-path">Authorization</a><a href="#security-model">Security</a><a href="#availability">Availability</a></nav>
       <h2 id="quickstart">A first policy decision</h2>
       <ol>
         <li>Set a WBNB cap and slippage limit in the <a href="/#policy-playground">policy playground</a>.</li>
         <li>Choose “Test this policy in the sandbox.” The backend validates and stores an isolated policy, then gives you a single-use five-minute link.</li>
         <li>The sandbox loads your configuration and evaluates an over-limit request. Inspect the actual rejection, edit the request, and open developer mode to copy the equivalent SDK call.</li>
-        <li>For an external application, request a scoped developer credential, build the SDK in the backend repository, and follow the <DocsLink href="/docs/api">API reference</DocsLink>.</li>
+        <li>For an external application, request a scoped developer credential, build the SDK from the <a href="https://github.com/mayanksharma-eth/agent-wallet-bsc/tree/main/sdk" target="_blank" rel="noopener noreferrer">backend source</a>, and follow the <DocsLink href="/docs/api">API reference</DocsLink>.</li>
       </ol>
       <p>The imported session lasts one hour and its policy is locked. Connect an external wallet on chain 31337 to simulate, explicitly sign and execute once, then inspect its receipt. The address needs existing fork balances; wallet funding is unavailable. The separate trading demo retains its shared fork environment.</p>
+      <h2>Build the TypeScript SDK</h2>
+      <pre><code>{`git clone https://github.com/mayanksharma-eth/agent-wallet-bsc.git
+cd agent-wallet-bsc/sdk
+npm ci
+npm test
+# From your application directory:
+npm install /absolute/path/to/agent-wallet-bsc/sdk`}</code></pre>
+      <p>The package is private and unpublished. See its <a href="https://github.com/mayanksharma-eth/agent-wallet-bsc/blob/main/sdk/README.md" target="_blank" rel="noopener noreferrer">runnable SDK examples</a>. Persistent application credentials require provisioning; the public playground instead creates a temporary policy-locked guest session.</p>
       <h2 id="policy-model">Policy configuration</h2>
       <pre><code>{`{
   "maxSlippageBps": 30,
