@@ -31,7 +31,7 @@ export function Footer() {
             <span className="micro-label">DEVELOPERS</span>
             <DocsLink className="">Documentation</DocsLink>
             <DocsLink href="/docs/api" className="">
-              API reference <span className="preview-label">Preview</span>
+              API reference <span className="preview-label">Sandbox</span>
             </DocsLink>
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
               GitHub <Icon name="external" size={12} />

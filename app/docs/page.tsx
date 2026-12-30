@@ -1,189 +1,57 @@
 import type { Metadata } from "next";
 import { Navigation, DocsLink, SandboxLink } from "../components/navigation";
 import { Footer } from "../components/footer";
-import { Icon } from "../components/ui";
 import { GITHUB_URL, MAINTAINER_URL } from "../lib/links";
 
 export const metadata: Metadata = {
-  title: "Documentation & sandbox guide",
-  description:
-    "Understand Mandate’s illustrative policy playground, sandbox environment, developer preview and execution assumptions.",
+  title: "Developer quickstart & sandbox guide",
+  description: "Test an isolated Mandate policy, build the local TypeScript SDK, and integrate with the existing fork sandbox API.",
   alternates: { canonical: "/docs" },
 };
-
 export default function DocsPage() {
-  return (
-    <>
-      <a href="#main-content" className="skip-link">
-        Skip to content
-      </a>
-      <Navigation />
-      <main id="main-content" className="container document-main">
-        <span className="eyebrow">
-          <span />
-          DOCUMENTATION / GETTING STARTED
-        </span>
-        <h1>Start with the boundary.</h1>
-        <p className="document-lead">
-          Mandate is a policy and execution infrastructure layer between an AI
-          agent’s proposed action and blockchain settlement. Start by exploring
-          what an agent should be allowed to do.
-        </p>
-        <div className="notice">
-          <p>
-            <strong>Current environment:</strong> the public demonstration uses
-            an Anvil fork of BNB Smart Chain with test funds. This landing
-            project includes an illustrative local policy evaluator, not a
-            production execution engine.
-          </p>
-        </div>
-        <nav className="doc-index" aria-label="Documentation contents">
-          <a href="#quickstart">Quickstart</a>
-          <a href="#policy-model">Policy model</a>
-          <a href="#execution-path">Execution path</a>
-          <a href="#security-model">Security model</a>
-          <a href="#availability">Availability</a>
-        </nav>
-        <h2 id="quickstart">Test an agent’s permissions</h2>
-        <ol>
-          <li>
-            Open the <a href="/#policy-playground">local policy playground</a>.
-            Choose a trading, treasury or portfolio preset.
-          </li>
-          <li>
-            Set a per-transaction limit, daily allocation, slippage cap and
-            allowlists.
-          </li>
-          <li>
-            Edit the sample request. Try a larger amount, an unauthorized venue
-            or an external transfer.
-          </li>
-          <li>
-            Read the decision and expand the checks. A rejected request is
-            blocked; a manual approval decision is not permission to execute.
-          </li>
-          <li>
-            Open the separate sandbox to explore the demo with test funds.
-            Settings are not transferred; enter them again there.
-          </li>
-        </ol>
-        <div className="doc-links">
-          <SandboxLink>
-            Open sandbox <Icon name="external" size={15} />
-          </SandboxLink>
-          <DocsLink href="/docs/api">
-            Read API preview <Icon name="arrow" size={15} />
-          </DocsLink>
-        </div>
-        <h2 id="policy-model">The local policy model</h2>
-        <p>
-          The playground recalculates a pure, deterministic decision each time
-          you edit a field. It neither saves a policy nor authorizes an agent.
-        </p>
-        <dl>
-          <dt>Maximum trade amount</dt>
-          <dd>
-            Caps a single action. The playground uses WBNB as its accounting
-            unit and supports WBNB-input samples only.
-          </dd>
-          <dt>Daily spending limit</dt>
-          <dd>
-            Checks the sample amount plus the manually entered “already spent
-            today” value. It does not maintain a real ledger or reset at a
-            particular timezone boundary.
-          </dd>
-          <dt>Slippage cap</dt>
-          <dd>
-            Compares the requested tolerance with the configured percentage. No
-            market quote or fill is being measured.
-          </dd>
-          <dt>Token and protocol allowlists</dt>
-          <dd>
-            Checks whether the sample input and output tokens, and the selected
-            swap venue, are included. Named protocols are examples, not claims
-            of active adapters or partnerships.
-          </dd>
-          <dt>Permission expiration</dt>
-          <dd>
-            Models a duration from a future authorization. The “Expired” option
-            tests rejection; no live permission is created or timed in this
-            page.
-          </dd>
-          <dt>External transfers</dt>
-          <dd>
-            Rejects a transfer action when disabled. Enabling it does not create
-            an allowance or a recipient authorization.
-          </dd>
-          <dt>Manual approval threshold</dt>
-          <dd>
-            A policy-compliant action above the threshold requires human
-            approval. It is not treated as automatically approved.
-          </dd>
-        </dl>
-        <h2 id="execution-path">The intended execution path</h2>
-        <p>
-          Agent → intent → policy engine → authorization → routing → simulation
-          → settlement → execution receipt.
-        </p>
-        <p>
-          Policy evaluation, intent construction and route simulation are
-          application-side steps. A deployed contract can independently check
-          only the conditions explicitly implemented in its code. Before using
-          any deployment, verify contract source, addresses, chain,
-          authorization format, replay protection and exact enforced fields.
-        </p>
-        <h2 id="security-model">Security model and limitations</h2>
-        <p>
-          This landing page has no wallet connection, private-key input, signing
-          flow, custody or transaction broadcast. A local approval only means
-          that a sample passes the rules shown here.
-        </p>
-        <p>
-          The intended authorization lifecycle is to define permissions,
-          authorize a scoped action, validate it, execute it and record its
-          outcome. Production revocation and nonce behavior are not verified by
-          this repository. Resetting this page does not revoke permissions
-          granted elsewhere.
-        </p>
-        <p>
-          Simulations are estimates against a particular chain state. Prices,
-          gas, liquidity, ordering, RPC responses and token behavior may change
-          before settlement. Mandate cannot guarantee a fill, price, MEV
-          protection, uninterrupted execution or investment returns.
-        </p>
-        <p>
-          This repository contains no execution contracts, verified production
-          deployment addresses or published independent audit. Do not interpret
-          the developer examples as a security-reviewed SDK or usable mainnet
-          interface.
-        </p>
-        <p>
-          A dedicated private disclosure channel is not published here.{" "}
-          <a href={MAINTAINER_URL} target="_blank" rel="noopener noreferrer">
-            Contact the maintainer
-          </a>{" "}
-          to arrange a private channel before sharing sensitive findings.
-        </p>
-        <h2 id="availability">What is available</h2>
-        <ul>
-          <li>Public sandbox: Anvil BNB Smart Chain fork, test funds.</li>
-          <li>Landing policy playground: functional client-side evaluation.</li>
-          <li>
-            SDK and REST execution API: proposed developer interface only.
-          </li>
-          <li>
-            Production networks, contract deployments and audit: not verified in
-            this project.
-          </li>
-          <li>Configuration import from the landing page: not implemented.</li>
-        </ul>
-        <p>
-          <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">
-            View the public source repository ↗
-          </a>
-        </p>
-      </main>
-      <Footer />
-    </>
-  );
+  return <>
+    <a href="#main-content" className="skip-link">Skip to content</a><Navigation />
+    <main id="main-content" className="container document-main">
+      <span className="eyebrow"><span />DOCUMENTATION / GETTING STARTED</span>
+      <h1>Start with the boundary.</h1>
+      <p className="document-lead">Bring your agent and wallet. Reuse Mandate’s policy engine, simulation and execution services through a versioned API.</p>
+      <div className="notice"><p><strong>Fork sandbox:</strong> chain 31337, test funds only. The SDK is a local, unpublished package. Deploy and configure the updated backend before using its new endpoints.</p></div>
+      <nav className="doc-index" aria-label="Documentation contents"><a href="#quickstart">Quickstart</a><a href="#policy-model">Policies</a><a href="#execution-path">Authorization</a><a href="#security-model">Security</a><a href="#availability">Availability</a></nav>
+      <h2 id="quickstart">A first policy decision</h2>
+      <ol>
+        <li>Set a WBNB cap and slippage limit in the <a href="/#policy-playground">policy playground</a>.</li>
+        <li>Choose “Test this policy in the sandbox.” The backend validates and stores an isolated policy, then gives you a single-use five-minute link.</li>
+        <li>The sandbox loads your configuration and evaluates an over-limit request. Inspect the actual rejection, edit the request, and open developer mode to copy the equivalent SDK call.</li>
+        <li>For an external application, request a scoped developer credential, build the SDK in the backend repository, and follow the <DocsLink href="/docs/api">API reference</DocsLink>.</li>
+      </ol>
+      <p>The imported session lasts one hour and its policy is locked. Connect an external wallet on chain 31337 to simulate, explicitly sign and execute once, then inspect its receipt. The address needs existing fork balances; wallet funding is unavailable. The separate trading demo retains its shared fork environment.</p>
+      <h2 id="policy-model">Policy configuration</h2>
+      <pre><code>{`{
+  "maxSlippageBps": 30,
+  "perTradeCap": { "WBNB": "1" }
+}`}</code></pre>
+      <p>Amounts are decimal strings in the sold token’s units. A missing sell-token cap blocks that token. Output-token and router allowlists come from the backend. Thirty basis points equals 0.3%.</p>
+      <p>Evaluation is a policy preflight. It does not fetch a market quote or grant wallet authority. USD valuation, daily limits, tenant protocol selection, automatic approval thresholds and transfers are unavailable.</p>
+      <p>Policy updates and revocations require the current version. Either invalidates pending intents tied to the old version. A transaction already admitted or sent cannot be revoked retroactively.</p>
+      <h2 id="execution-path">From intent to authorized execution</h2>
+      <p>Create a policy → evaluate a request → create an intent for your external wallet → simulate → prepare EIP-712 data → review and sign in your wallet → submit the signature → execute once → retrieve the record.</p>
+      <p>The SDK exposes a WalletAdapter interface and an EIP-1193 example for an already-connected wallet. The API verifies the named wallet’s signature; a developer credential cannot replace it. Raw signed amounts and nonces stay integer strings.</p>
+      <p>Keep an idempotency key in your application’s request journal. The SDK never automatically retries mutations. If status is UNKNOWN or EXECUTING, inspect the intent and chain before any further action.</p>
+      <h2 id="security-model">Enforcement and evidence</h2>
+      <p>Swap policies are enforced at the backend’s signature, policy and nonce checkpoint. They do not restrict a wallet using unrelated software. Existing Permit2 orders independently enforce signed order terms, oracle triggers, router restrictions and minimum output in the order contract.</p>
+      <p>Tenant records require scoped Bearer authentication and tenant ownership. Sandbox references are random, hashed server-side, short-lived and redeemed once; signing material and credentials are never placed in query parameters.</p>
+      <p>Execution receipts are application records, with captured RPC transaction hashes, status, block metadata and gas where available. Incomplete receipt coverage has no gas total. These historical observations are not independently verified signed receipts. Simulation estimates can differ from settlement as chain state, gas, liquidity, token behavior or ordering changes.</p>
+      <h2 id="availability">Supported integrations and limitations</h2>
+      <table><thead><tr><th>Capability</th><th>Availability</th></tr></thead><tbody>
+        <tr><td>Policies, evaluation, isolated sessions</td><td>Implemented backend API</td></tr>
+        <tr><td>External-wallet swap/wrap, simulation, records</td><td>Fork-only developer API</td></tr>
+        <tr><td>PancakeSwap / Uniswap V2 and V3</td><td>Existing BSC-fork routes</td></tr>
+        <tr><td>Limit / stop-loss orders</td><td>Shared owner-controlled demo only; no tenant API</td></tr>
+        <tr><td>Safe, Privy, CoW</td><td>Not implemented or tested</td></tr>
+        <tr><td>MCP</td><td>Existing shared-demo SSE tools; no tenant authentication</td></tr>
+        <tr><td>Mainnet and independent audit</td><td>No production readiness or audit claimed</td></tr>
+      </tbody></table>
+      <p><a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">View source</a> · <a href={MAINTAINER_URL} target="_blank" rel="noopener noreferrer">Request developer access or a private disclosure channel</a> · <SandboxLink>Open trading demo</SandboxLink></p>
+    </main><Footer />
+  </>;
 }

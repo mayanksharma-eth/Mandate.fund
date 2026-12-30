@@ -62,6 +62,7 @@ export function DeveloperPlayground() {
       await navigator.clipboard.writeText(EXAMPLES[tab]);
       setCopyState("Copied");
       track("developer_example_copied");
+      track("sdk_example_copied");
     } catch {
       setCopyState("Select code to copy manually");
     }
@@ -124,9 +125,9 @@ export function DeveloperPlayground() {
                   ? "request.http"
                   : tab === "Policy JSON"
                     ? "policy.json"
-                    : "receipt.json"}
+                    : "receipt.ts"}
             </span>
-            <span>DEVELOPER PREVIEW</span>
+            <span>FORK SANDBOX API</span>
           </div>
           <pre>
             <code>
@@ -139,15 +140,16 @@ export function DeveloperPlayground() {
             <span className="status-dot red-dot" /> SAMPLE RESPONSE
           </div>
           <span className="badge badge-red">Policy violation</span>
-          <pre tabIndex={0} aria-label="Illustrative JSON response">
+          <pre tabIndex={0} aria-label="Example backend preflight response">
             <code>
               <Highlight
                 code={JSON.stringify(
                   {
-                    status: "rejected",
-                    reason: "TRADE_LIMIT_EXCEEDED",
-                    requested: 2500,
-                    authorized: 1000,
+                    allowed: false,
+                    stage: "preflight",
+                    reasons: ["amountIn 2 WBNB exceeds the per-trade cap of 1 WBNB"],
+                    marketQuoteChecked: false,
+                    walletAuthorizationRequired: true,
                   },
                   null,
                   2,
@@ -166,7 +168,7 @@ export function DeveloperPlayground() {
         </aside>
       </div>
       <div className="developer-footer">
-        <p>Proposed interface. Not a published SDK or live execution API.</p>
+        <p>Implemented backend contract · local SDK build · deployment configuration required.</p>
         <div>
           <DocsLink className="text-link">
             Explore documentation <Icon name="arrow" size={14} />

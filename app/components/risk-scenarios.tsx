@@ -14,15 +14,15 @@ const SCENARIOS = [
   {
     title: "Unapproved protocol",
     request: "Swap 1 WBNB through an unknown DEX",
-    policy: "Allowed protocols: PancakeSwap, Uniswap",
+    policy: "Server router allowlist: PancakeSwap, Uniswap",
     reason: "A venue outside your allowlist cannot pass this policy.",
     code: "PROTOCOL_NOT_ALLOWED",
   },
   {
     title: "External transfer",
     request: "Send 1 WBNB to an external address",
-    policy: "External transfers: disabled",
-    reason: "Trading permission does not include sending funds elsewhere.",
+    policy: "Execution supports swaps and wraps",
+    reason: "Transfer execution is unavailable; trading permission does not send funds to other addresses.",
     code: "TRANSFERS_DISABLED",
   },
   {
@@ -32,13 +32,7 @@ const SCENARIOS = [
     reason: "The proposed slippage tolerance exceeds your configured cap.",
     code: "SLIPPAGE_EXCEEDED",
   },
-  {
-    title: "Daily allocation",
-    request: "Swap 2 WBNB after spending 9 WBNB today",
-    policy: "Daily spending limit: 10 WBNB",
-    reason: "This trade would take the agent’s daily spend to 11 WBNB.",
-    code: "DAILY_LIMIT_EXCEEDED",
-  },
+
 ];
 export function RiskScenarios() {
   const [selected, setSelected] = useState(0);
@@ -85,8 +79,8 @@ export function RiskScenarios() {
           <code>{scenario.code}</code>
         </div>
         <p className="fine-print">
-          Implemented in this local playground. Production enforcement for these
-          controls is not verified by this repository.
+          Example requests. The connected policy playground below tests the
+          backend decision.
         </p>
       </div>
     </div>

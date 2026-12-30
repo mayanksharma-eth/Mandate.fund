@@ -10,9 +10,11 @@ export type AnalyticsEvent =
   | "demo_opened"
   | "documentation_opened"
   | "developer_example_copied"
-  | "early_access_submitted";
+  | "early_access_submitted"
+  | "sandbox_session_created"
+  | "sdk_example_copied";
 
-/** No provider is configured. Emit name-only browser events; send nothing over the network. */
+/** Name-only events. Optional aggregate backend counters respect DNT/GPC. */
 export function track(name: AnalyticsEvent) {
   if (
     typeof window === "undefined" ||
@@ -24,6 +26,11 @@ export function track(name: AnalyticsEvent) {
   window.dispatchEvent(
     new CustomEvent("mandate:analytics", { detail: { name } }),
   );
+  if (process.env.NEXT_PUBLIC_MANDATE_ANALYTICS_ENABLED === "true") {
+    const event = name === "early_access_submitted" ? "api_access_requested" : name;
+    if (["landing_page_view", "policy_playground_started", "sdk_example_copied", "api_access_requested"].includes(event))
+      void fetch("/api/analytics", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ event }), keepalive: true }).catch(() => {});
+  }
 }
 
 export function Analytics() {

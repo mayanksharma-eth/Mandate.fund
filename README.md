@@ -81,3 +81,22 @@ No event includes policy values, agent requests, email, project text, wallet ide
 ## Design and accessibility
 
 The premium dark design retains Mandate's angular mark, Instrument Sans / Geist Mono typography and an emerald accent. Functional feedback uses semantic green, restrained red and amber. Native controls, visible focus rings, a skip link, live decision announcements, arrow-key code tabs, accessible numeric labels, explicit new-tab cues and reduced-motion behavior are included. The hero's result uses a short sampled damped-spring animation rather than a continuous render loop. Google Fonts remains an external connection and is disclosed on the privacy page.
+
+## Connected policy sandbox
+
+`MANDATE_API_BASE_URL` overrides the server-side origin of the Wallet-Guard backend
+(default `https://demo.mandate.fund`)
+(e.g. `http://127.0.0.1:8080` locally). Its `/v1/sandbox/sessions` endpoint validates
+and persists isolated locked policies. `MANDATE_SANDBOX_ORIGIN` defaults to
+`https://demo.mandate.fund`; set the local backend origin for local testing.
+No developer API credential is needed or forwarded by this proxy.
+
+The CTA creates an actual backend session, then follows a five-minute single-use
+fragment reference. The sandbox redeems it for a one-hour policy-locked credential for evaluation and the explicitly
+signed external-wallet fork lifecycle.
+No policy is applied to the original shared demo wallet. Unconfigured/unavailable
+backends produce an actionable error, never a fabricated session.
+
+The developer API reference is generated from the backend OpenAPI contract:
+`node scripts/sync-api-reference.mjs ../Wallet-Guard/src/main/resources/static/developer-openapi.json`.
+The local SDK is in `../Wallet-Guard/sdk`; it is private and unpublished.

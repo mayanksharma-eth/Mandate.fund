@@ -17,33 +17,9 @@ const USE_CASES = [
     title: "Autonomous trading agents",
     problem: "A good strategy still needs limits on its authority.",
     workflow:
-      "Scope a trading agent to approved tokens and venues. Check each proposed swap against its trade and daily allocation limits.",
+      "Scope a trading agent to approved tokens and venues. Check each proposed swap against its token-unit cap and slippage limit.",
     benefit: "Give the agent room to act inside an explicit boundary.",
     cta: "Explore trading permissions",
-    href: "#policy-playground",
-  },
-  {
-    icon: "wallet",
-    index: "02",
-    audience: "FOR TREASURY & PROTOCOL TEAMS",
-    title: "Treasury management",
-    problem: "Automate routine actions without open-ended spending.",
-    workflow:
-      "Define an operating allocation, require review above a threshold, and retain an execution record for reconciliation.",
-    benefit: "Make financial authority easier to review.",
-    cta: "Explore treasury policies",
-    href: "#policy-playground",
-  },
-  {
-    icon: "layers",
-    index: "03",
-    audience: "FOR PORTFOLIO BUILDERS",
-    title: "Automated portfolio management",
-    problem: "Rebalancing should follow your risk settings.",
-    workflow:
-      "Have your agent propose allocation adjustments. Validate the instruments, amounts, venues and slippage before a swap.",
-    benefit: "Keep allocation workflows within configured risk limits.",
-    cta: "Test a rebalancing policy",
     href: "#policy-playground",
   },
   {
@@ -89,9 +65,8 @@ export default function Home() {
               </span>
             </h1>
             <p className="hero-description">
-              Give AI agents scoped access to on-chain capital. Set spending
-              limits, restrict protocols, simulate transactions and verify every
-              execution while retaining control of your wallet.
+              Let your agent draft a swap. Set token-unit limits, inspect
+              simulations, and authorize each execution with your own wallet.
             </p>
             <div className="hero-actions">
               <SandboxLink hero>
@@ -172,11 +147,10 @@ export default function Home() {
                     <span className="text-muted">Watch the boundary hold.</span>
                   </>
                 }
-                description="Change a policy. Edit the agent’s request. See exactly why it passes, needs approval, or gets rejected."
+                description="Set a token-unit cap. Import your policy into an isolated sandbox and inspect the backend decision."
               />
               <span className="section-side-note">
-                <span className="status-dot" /> Interactive, entirely in your
-                browser
+                <span className="status-dot" /> Isolated backend sessions
               </span>
             </div>
             <PolicyPlayground />
@@ -200,17 +174,17 @@ export default function Home() {
               {
                 icon: "shield",
                 title: "Define permissions",
-                text: "Choose what the agent can spend, where it can trade and under what conditions.",
+                text: "Set token-unit caps and slippage limits.",
               },
               {
                 icon: "code",
                 title: "Validate execution",
-                text: "Check each proposed transaction against the authorized policy and simulate the expected outcome.",
+                text: "Evaluate the request, then simulate its actual route.",
               },
               {
                 icon: "check",
-                title: "Execute and verify",
-                text: "Submit authorized transactions and provide a transparent record of the outcome.",
+                title: "Execute and inspect",
+                text: "Sign explicitly, execute once, inspect the receipt.",
               },
             ].map((step, i) => (
               <article key={step.title}>
@@ -263,7 +237,7 @@ export default function Home() {
               </div>
               <div className="architecture-lane onchain">
                 <span className="micro-label">
-                  ON-CHAIN / SETTLEMENT CONTRACT, WHEN DEPLOYED
+                  ON-CHAIN / EXISTING ORDER CONTRACT
                 </span>
                 <ol>
                   <li>
@@ -272,11 +246,10 @@ export default function Home() {
                   <li>Execution receipt</li>
                 </ol>
                 <p>
-                  Contracts can independently check the authorization, deadline
-                  and output constraints encoded in them. This repository
-                  contains no contract source or deployment addresses;
-                  contract-enforced checks are not verified here.
-                  Application-side policies alone are not on-chain guarantees.
+                  MandateOrders checks Permit2 order signatures, oracle triggers,
+                  routers and minimum output on the fork. Swap token caps and
+                  slippage policies are enforced by the backend; they are not
+                  independent on-chain wallet restrictions.
                 </p>
               </div>
             </div>
@@ -297,7 +270,7 @@ export default function Home() {
                 description="A policy in. A decision out. Explore an explicit interface for agent authority, with readable reasons when a request is rejected."
               />
               <span className="badge badge-neutral">
-                <Icon name="code" size={14} /> Developer preview
+                <Icon name="code" size={14} /> Sandbox developer API
               </span>
             </div>
             <DeveloperPlayground />
@@ -314,11 +287,10 @@ export default function Home() {
                   <span className="text-muted">execution stack.</span>
                 </>
               }
-              description="Keep your agent’s decision logic. Add an explicit policy boundary before execution. Retain your wallets and liquidity infrastructure where a supported adapter exists."
+              description="Reuse your agent and external wallet with the supported BSC-fork execution routes."
             />
             <p className="fine-print">
-              This is the intended architecture. Compatibility is
-              adapter-specific, and no third-party partnership is implied.
+              Compatibility is adapter-specific; no partnership is implied.
             </p>
           </div>
           <div
@@ -353,13 +325,13 @@ export default function Home() {
               )}
             </div>
           </div>
-          <div className="integration-status">
+          <div className="integration-status" id="status">
             <div>
               <span className="badge badge-green">Available today</span>
               <h3>Public sandbox</h3>
               <p>
-                Anvil fork of BNB Smart Chain using test funds. Local
-                landing-page policy playground.
+                Isolated policy sessions and the original trading demo on an
+                Anvil fork of BNB Smart Chain, chain 31337.
               </p>
             </div>
             <div>
@@ -368,16 +340,16 @@ export default function Home() {
               </span>
               <h3>Developer interface</h3>
               <p>
-                Proposed SDK and REST contracts shown here. A published
-                execution API is not included in this repository.
+                Versioned policy and external-wallet swap endpoints in the
+                existing backend. Local TypeScript SDK; unpublished package.
               </p>
             </div>
             <div>
               <span className="badge badge-neutral">Planned architecture</span>
               <h3>Composable integrations</h3>
               <p>
-                Wallet, venue, solver and account abstraction adapters.
-                Availability and network support are not committed.
+                PancakeSwap and Uniswap routes in the BSC fork. Privy, Safe,
+                CoW and tenant order adapters are not implemented.
               </p>
             </div>
           </div>
@@ -408,12 +380,7 @@ export default function Home() {
                     {item.audience}
                   </span>
                   <h3>{item.title}</h3>
-                  <p className="use-case-problem">{item.problem}</p>
                   <p>{item.workflow}</p>
-                  <div className="use-case-benefit">
-                    <Icon name="check" size={14} />
-                    {item.benefit}
-                  </div>
                   <a className="text-link" href={item.href}>
                     {item.cta}
                     <Icon name="arrow" size={14} />
@@ -440,35 +407,6 @@ export default function Home() {
               Read the security model <Icon name="arrow" size={14} />
             </a>
           </div>
-          <div className="security-summary">
-            <div>
-              <Icon name="lock" size={20} />
-              <h3>No wallet required here</h3>
-              <p>
-                This landing page never connects to a wallet, asks for keys,
-                signs a message or broadcasts a transaction. All examples run
-                locally.
-              </p>
-            </div>
-            <div>
-              <Icon name="shield" size={20} />
-              <h3>Explicit authorization</h3>
-              <p>
-                The intended model uses scoped, time-limited permissions.
-                Sandbox custody, signing and revocation behavior must be checked
-                in the demo.
-              </p>
-            </div>
-            <div>
-              <Icon name="globe" size={20} />
-              <h3>Sandbox, not mainnet</h3>
-              <p>
-                The public demo uses test funds on an Anvil BNB Smart Chain
-                fork. No production deployment or independent audit is verified
-                here.
-              </p>
-            </div>
-          </div>
           <div className="security-table-wrap">
             <table className="security-table">
               <caption className="sr-only">
@@ -485,15 +423,15 @@ export default function Home() {
                 <tr>
                   <th scope="row">
                     <span className="table-marker marker-green" /> Enforces in
-                    this example
+                    the fork sandbox
                   </th>
                   <td>
-                    Trade limits, allocation, allowlists, slippage settings,
-                    expiration and transfer permission. Manual review above a
-                    threshold.
+                    Token-unit trade caps, slippage, token/router allowlists,
+                    signature ownership, deadlines and nonce replay protection.
                   </td>
                   <td>
-                    Client-side evaluation only. No real transaction authority.
+                    Backend policy tests and existing contract tests. Session policies
+                    stay locked; external-wallet signatures authorize fork swaps.
                   </td>
                 </tr>
                 <tr>
@@ -530,24 +468,16 @@ export default function Home() {
           <div className="security-details">
             {[
               [
-                "Custody & authorization lifecycle",
-                "No funds are held by this landing page. The intended flow is define → authorize → validate → execute → record. Review the actual spender, allowances, signer and chain in the sandbox before authorizing anything.",
-              ],
-              [
                 "Policy enforcement & revocation",
-                "The playground evaluates rules in your browser and grants no permissions. Resetting it does not revoke any external permission. A production deployment must document its revocation mechanism, nonce handling, expiry and which constraints are contract-enforced; these are not verified here.",
-              ],
-              [
-                "Simulation & execution assumptions",
-                "Simulation is a point-in-time estimate. Chain state, gas, liquidity, token behavior and transaction ordering can change. Availability also depends on RPC providers, routes and network conditions. Never treat a simulated output as a guaranteed fill.",
+                "Developer intents are bound to a tenant and policy version. Changing or revoking the policy prevents future execution admission. Transactions already admitted or sent cannot be undone. Swap policies are application-enforced; existing order constraints are contract-enforced.",
               ],
               [
                 "Contracts, networks & audit status",
-                "Demonstration network: Anvil fork of BNB Smart Chain, with test funds. This repository publishes no execution contract addresses, deployment manifests, verified source, audit reports or supported production networks. Production readiness is unverified.",
+                "Test funds on chain 31337 only. Contract source and deployment logic live in the backend repository. No independent audit or production deployment is claimed. Runtime fork addresses can change; inspect the active backend before signing.",
               ],
               [
                 "Known limitations & responsible disclosure",
-                "The landing playground is illustrative; USD pricing, rolling spend accounting, signature checks, routing and settlement are not connected. A dedicated private disclosure address is not published in this repository. Use the maintainer profile to request a private channel before sharing sensitive findings.",
+                "USD valuation, daily spend accounting, tenant stop-loss/limit orders and production execution are unavailable. Request a private channel from the maintainer before sharing sensitive findings.",
               ],
             ].map(([title, body]) => (
               <details key={title}>
@@ -574,54 +504,6 @@ export default function Home() {
             ))}
           </div>
         </section>
-        <section className="status-section" id="status">
-          <div className="container status-layout">
-            <div>
-              <span className="eyebrow">
-                <span />
-                PRODUCT STATUS
-              </span>
-              <h2>
-                A working sandbox.
-                <br />
-                <span className="text-muted">A clear view of what’s next.</span>
-              </h2>
-              <p>
-                Availability information, not a live uptime monitor.
-                <br />
-                No adoption or performance metrics are published.
-              </p>
-            </div>
-            <dl className="status-list">
-              <div>
-                <dt>Sandbox</dt>
-                <dd>
-                  <span className="status-dot" /> Available to explore
-                </dd>
-              </div>
-              <div>
-                <dt>Network</dt>
-                <dd>BNB Smart Chain · Anvil fork</dd>
-              </div>
-              <div>
-                <dt>Funds</dt>
-                <dd>Test funds only</dd>
-              </div>
-              <div>
-                <dt>Production access</dt>
-                <dd className="text-muted">
-                  Not verified · request information
-                </dd>
-              </div>
-              <div>
-                <dt>Independent audit</dt>
-                <dd className="text-muted">
-                  No report published in this repository
-                </dd>
-              </div>
-            </dl>
-          </div>
-        </section>
         <section className="section container final-cta" id="contact">
           <div>
             <span className="eyebrow">
@@ -635,11 +517,6 @@ export default function Home() {
               <br />
               <span className="text-accent">defined permissions.</span>
             </h2>
-            <p>
-              The next generation of financial automation
-              <br className="desktop-break" /> needs a better boundary. Start
-              testing yours.
-            </p>
             <div className="hero-actions">
               <SandboxLink>
                 Try the sandbox <Icon name="arrow" size={16} />
@@ -654,8 +531,6 @@ export default function Home() {
               </a>
             </div>
             <span className="fine-print">
-              Test funds only. No real capital required.
-              <br />
               Founder contact opens the public maintainer profile.
             </span>
           </div>

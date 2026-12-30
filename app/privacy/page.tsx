@@ -21,7 +21,7 @@ export default function PrivacyPage() {
           <span />
           PRIVACY / THIS LANDING PAGE
         </span>
-        <h1>Your policy stays local.</h1>
+        <h1>Your policy. Clear data boundaries.</h1>
         <p className="document-lead">
           This notice describes the behavior implemented in this landing
           repository. The separate sandbox and external services have their own
@@ -29,25 +29,33 @@ export default function PrivacyPage() {
         </p>
         <h2>Interactive examples</h2>
         <p>
-          Policy settings and sample agent requests remain in your browser’s
-          React state. They are not uploaded, stored in cookies or local
-          storage, included in analytics, or passed to the sandbox. Reloading
-          the page resets them.
+          The local preview stays in browser memory until you choose to test
+          your policy in the sandbox. That action sends the configured token cap
+          and slippage limit to the backend, which stores them in a unique
+          policy-locked session for one hour. The link expires after five minutes
+          and can be redeemed once. The sandbox keeps its policy-locked session credential
+          in tab-scoped sessionStorage. If you connect an external wallet, the backend
+          stores its intent, explicit signature until execution, and execution
+          record under your session; wallet keys never leave the wallet and no
+          wallet funding is performed.
         </p>
         <h2>Analytics events</h2>
         <p>
-          No analytics provider is configured. The page emits name-only browser
-          events for page views, sandbox and documentation clicks, playground
-          interactions, copying examples and successful email confirmations. No
-          network request is made by this event implementation, and there are no
-          analytics identifiers or tracking cookies. It respects the browser’s
-          Do Not Track and Global Privacy Control signals.
+          No third-party analytics provider is required. Name-only browser
+          events are always available locally. When aggregate measurement is
+          explicitly enabled by the deployment, selected event names are sent
+          to Mandate’s backend. It counts UTC-day totals and actual API
+          activation milestones, respecting Do Not Track and Global Privacy
+          Control. There are no tracking cookies or cross-device identifiers.
         </p>
         <p>
-          These local events contain no email address, project summary, policy
-          configuration, wallet details or financial instructions. If a hosted
-          deployment adds analytics later, this notice must be updated to
-          describe that provider and its handling of event data.
+          Events contain no email address, project summary, policy configuration,
+          API credential, wallet details, signature or financial instructions.
+          Developer activation uses a hash of the existing tenant identifier for
+          milestone deduplication. Aggregate counters and tenant pseudonyms are
+          retained for 30 days. Expired sandbox policies and credentials are
+          deleted automatically; versioned API execution records have separate
+          retention and are not analytics data.
         </p>
         <h2>Early-access form</h2>
         <p>
