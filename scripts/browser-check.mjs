@@ -69,7 +69,6 @@ try {
     "Unapproved protocol",
     "External transfer",
     "Excessive slippage",
-    "Daily allocation",
   ]) {
     await page.getByRole("button", { name: new RegExp(title) }).click();
     assert.equal(
@@ -77,52 +76,30 @@ try {
       "Blocked by example policy",
     );
   }
-  recordResult("All five interactive risk scenarios.");
+  recordResult("All four supported interactive risk scenarios.");
 
   const policy = page.locator(".policy-editor");
   const request = page.locator(".request-editor");
   await request.getByLabel("Request amount", { exact: true }).fill("5");
-  await page.getByText("Request rejected", { exact: true }).waitFor();
+  await page.getByText("Preview: request exceeds a token budget", { exact: true }).waitFor();
   await policy.getByLabel("Maximum trade amount", { exact: true }).fill("6");
-  await page.getByText("Manual approval required", { exact: true }).waitFor();
-  await policy.getByLabel("Manual approval above", { exact: true }).fill("6");
-  await page.getByText("Request allowed", { exact: true }).waitFor();
-  await policy.getByLabel("Permission expiration").selectOption("expired");
-  await page.getByText("Request rejected", { exact: true }).waitFor();
-  await page
-    .getByRole("button", { name: "Trading agent", exact: true })
-    .click();
-  await request.getByLabel("Request amount", { exact: true }).fill("1");
-  await page.getByText("Request allowed", { exact: true }).waitFor();
-  await page
-    .getByRole("button", { name: "Treasury agent", exact: true })
-    .click();
-  await page.getByText("Manual approval required", { exact: true }).waitFor();
-  await page
-    .getByRole("button", { name: "Portfolio rebalancing", exact: true })
-    .click();
-  await page.getByText("Request rejected", { exact: true }).waitFor();
-  await page
-    .getByRole("button", { name: "Trading agent", exact: true })
-    .click();
-  await request.getByLabel("Action", { exact: true }).selectOption("transfer");
-  await page.getByText("Request rejected", { exact: true }).waitFor();
-  await policy.getByRole("switch").check();
-  await page.getByText("Request allowed", { exact: true }).waitFor();
-  await request.getByLabel("Action", { exact: true }).selectOption("swap");
-  await policy.getByRole("button", { name: "WBNB", exact: true }).click();
-  await page.getByText("Request rejected", { exact: true }).waitFor();
-  await page
-    .getByRole("button", { name: "Trading agent", exact: true })
-    .click();
+  await page.getByText("Preview: request is within token budgets", { exact: true }).waitFor();
+  await policy.getByText("Enable daily token budgets", { exact: true }).click();
+  await page.getByText("Preview: request exceeds a token budget", { exact: true }).waitFor();
+  await policy.getByLabel("Daily WBNB budget", { exact: true }).fill("6");
+  await page.getByText("Preview: request is within token budgets", { exact: true }).waitFor();
+  await policy.getByText("Enable USD input budgets", { exact: true }).click();
+  await policy.getByLabel("Maximum trade USD", { exact: true }).fill("10");
+  await policy.getByLabel("Daily USD budget", { exact: true }).fill("20");
+  await policy.getByLabel("Permitted output tokens", { exact: true }).selectOption("WBNB,USDT");
+  await policy.getByLabel("Permitted swap provider", { exact: true }).selectOption("PancakeSwap V2");
   await request.getByLabel("Request amount", { exact: true }).fill("");
-  await page.getByText("Request rejected", { exact: true }).waitFor();
-  await request.getByLabel("Request amount", { exact: true }).fill("1");
-  await page.locator(".check-details summary").click();
-  assert.equal(await page.locator(".check-details li").count(), 8);
-  recordResult(
-    "Playground: immediate recalculation, all presets, expiry, transfers, tokens, empty input and inspectable checks.",
-  );
+  await page.getByText("Check your inputs", { exact: true }).waitFor();
+  assert.equal(await page.getByRole("button", { name: "Test this policy in the sandbox" }).isDisabled(), true);
+  await policy.getByLabel("Maximum trade amount", { exact: true }).fill("1");
+  await request.getByLabel("Request amount", { exact: true }).fill("2");
+  await page.getByText("Preview: request exceeds a token budget", { exact: true }).waitFor();
+  recordResult("Playground: exact token caps, daily budgets, USD controls, output/provider restrictions and invalid-input refusal.");
 
   await page.getByRole("tab", { name: "TypeScript", exact: true }).focus();
   await page.keyboard.press("ArrowRight");
@@ -136,13 +113,14 @@ try {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
   await page.getByRole("button", { name: "Copy Policy JSON example" }).click();
   const clipboard = await page.evaluate(() => navigator.clipboard.readText());
-  assert.equal(JSON.parse(clipboard).maxTradeUSD, 1000);
+  assert.equal(JSON.parse(clipboard).maxSlippageBps, 30);
+  assert.equal(JSON.parse(clipboard).perTradeCap.WBNB, "1");
   await page
     .getByRole("tab", { name: "Execution receipt", exact: true })
     .click();
   assert.ok(
     (await page.locator("#code-panel").innerText()).includes(
-      '"transactionHash": null',
+      "mandate.executions.receipt",
     ),
   );
   recordResult(
@@ -234,20 +212,21 @@ try {
       body: "<title>Mock sandbox</title>",
     }),
   );
-  for (const link of [
-    page
-      .locator(".hero-actions")
-      .first()
-      .getByRole("link", { name: /Try the sandbox/ }),
-    page
-      .locator(".playground-footer")
-      .getByRole("link", { name: /Test this policy/ }),
-  ]) {
-    const popupPromise = page.waitForEvent("popup");
-    await link.click();
-    const popup = await popupPromise;
-    await popup.close();
-  }
+  const popupPromise = page.waitForEvent("popup");
+  await page.locator(".hero-actions").first().getByRole("link", { name: /Try the sandbox/ }).click();
+  await (await popupPromise).close();
+  let imported;
+  await page.route("**/api/sandbox/sessions", route => {
+    imported = route.request().postDataJSON();
+    return route.fulfill({status:200,contentType:"application/json",body:JSON.stringify({redirectUrl:"https://demo.mandate.fund/sandbox.html#session=mock-browser-handoff"})});
+  });
+  await page.getByRole("button", { name: "Test this policy in the sandbox" }).click();
+  await page.waitForURL("https://demo.mandate.fund/sandbox.html*");
+  assert.equal(imported.policy.perTradeCap.WBNB,"1");
+  assert.equal(imported.constraints.dailyTokenCap.WBNB,"6");
+  assert.equal(imported.constraints.maxTradeUSD,"10");
+  assert.deepEqual(imported.constraints.allowedProtocols,["PancakeSwap V2","WBNB.deposit"]);
+  await page.goBack({waitUntil:"networkidle"});
   await page
     .locator(".hero-actions")
     .first()
@@ -263,7 +242,7 @@ try {
   ])
     assert.ok(events.includes(event), event);
   recordResult(
-    "All eight name-only analytics events observed; sandbox navigation mocked to avoid external execution.",
+    "Name-only analytics events observed; sandbox navigation mocked to avoid external execution.",
   );
 
   const layout = [];
