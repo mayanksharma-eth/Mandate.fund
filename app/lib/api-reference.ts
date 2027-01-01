@@ -123,13 +123,13 @@ export const API_ROUTES = [
   {
     "method": "POST",
     "path": "/v1/auth/challenge",
-    "summary": "Create a five-minute domain/chain-bound EOA ownership challenge",
+    "summary": "Create a five-minute domain/chain-bound EOA or ERC-1271 ownership challenge",
     "access": "Public sandbox endpoint"
   },
   {
     "method": "POST",
     "path": "/v1/auth/verify",
-    "summary": "Consume an EOA ownership proof once; return a one-hour management session",
+    "summary": "Consume an EOA/ERC-1271 ownership proof once; return a one-hour management session",
     "access": "Public sandbox endpoint"
   },
   {
@@ -233,5 +233,71 @@ export const API_ROUTES = [
     "path": "/v1/orders/{id}/cancel",
     "summary": "Discard inactive draft, prepare wallet cancellation proof, or invalidate nonce once",
     "access": "Requires scope `orders:cancel`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/executions/{id}/reconcile",
+    "summary": "Read canonical receipts for an unresolved EOA execution; never resubmit or infer a refund from absent evidence",
+    "access": "Requires scope `executions:reconcile`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/executions/{id}/reconciliation",
+    "summary": "Read this tenant resource reconciliation status",
+    "access": "Requires scope `executions:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/orders/{id}/reconcile",
+    "summary": "Resolve canonical full-fill evidence or confirmed expiry using reads only",
+    "access": "Requires scope `executions:reconcile`. Tenant ownership is checked independently. Also requires orders:read. Ambiguous activation/cancellation stays held until conclusive settlement or expiry. No allowance cleanup is submitted."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/safe/intents",
+    "summary": "Prepare a pinned Safe 1.4.1 or SafeL2 1.4.1 atomic full-fill batch on the private fork",
+    "access": "Requires scope `safe:write`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/safe/intents",
+    "summary": "List this tenant Safe records without signatures",
+    "access": "Requires scope `safe:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/safe/intents/{id}",
+    "summary": "Review exact owned Safe terms and receipt evidence",
+    "access": "Requires scope `safe:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/safe/intents/{id}/authorize",
+    "summary": "Prepare SafeTx or submit signatures from the required real Safe owners",
+    "access": "Requires scope `safe:authorize`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/safe/intents/{id}/execute",
+    "summary": "Submit the owner-authorized Safe.execTransaction once after budget admission",
+    "access": "Requires scope `safe:execute`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/safe/intents/{id}/cancel",
+    "summary": "Prepare or submit a fresh owner-signed permanent checkpoint revocation",
+    "access": "Requires scope `safe:cancel`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/safe/intents/{id}/reconcile",
+    "summary": "Read exact Safe/checkpoint history; no transaction submission",
+    "access": "Requires scope `executions:reconcile`. Tenant ownership is checked independently. Also requires safe:read. Reservations remain held when receipt or history evidence is incomplete."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/mcp",
+    "summary": "Stateless Streamable HTTP MCP, negotiated protocol 2025-06-18; fixed tenant tools reuse REST authorization and idempotency",
+    "access": "Requires scope `mcp:use`. Tenant ownership is checked independently."
   }
 ] as const;

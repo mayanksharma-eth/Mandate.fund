@@ -2254,6 +2254,10 @@ a {
 .document-main .developer-playground {
   margin: 25px 0;
 }
+.document-main > pre {
+  max-width: 100%;
+  overflow-x: auto;
+}
 .document-main .code-layout {
   grid-template-columns: 1fr;
 }
