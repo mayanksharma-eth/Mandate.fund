@@ -3843,3 +3843,13 @@ a {
     transform: none;
   }
 }
+
+/* Optional policy constraints remain separate, readable controls on narrow screens. */
+.budget-toggle { display:flex; align-items:center; gap:10px; margin:20px 0 14px; color:#a1af99; font-size:11px; cursor:pointer; }
+.budget-toggle input[type="checkbox"] { width:16px; height:16px; min-height:16px; flex:0 0 16px; padding:0; accent-color:var(--accent); }
+.policy-editor .constraint-grid { margin:0 0 20px; gap:16px; }
+@media(max-width:600px) {
+  .policy-editor .constraint-grid { grid-template-columns:1fr; }
+  .policy-editor .field > span:first-child { font-size:11px; }
+  .budget-toggle { font-size:12px; }
+}

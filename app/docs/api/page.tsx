@@ -37,7 +37,7 @@ export default function ApiPage() {
       <p>Errors use HTTP 400 for invalid input, 401 for authentication, 403 for scopes or CORS, 404 for missing/foreign resources, 409 for state/version/idempotency conflicts, 410 for consumed/expired handoffs, and 429 for rate limits. X-Request-ID supports correlation; Retry-After accompanies rate limits.</p>
       <p>Execution transitions from DRAFT to AUTHORIZED to EXECUTING, then FILLED, PARTIAL, BLOCKED or UNKNOWN. Never retry a financial mutation because a timeout hid its response. Retrieve the intent and inspect chain settlement first. Receipts preserve optional RPC evidence for observed transaction hashes, approval/execution status, block metadata and gas. A total is available only when all observed receipts are mined. These historical observations are not independently verified cryptographic proofs.</p>
       <h2>Capability discovery</h2>
-      <p>GET /v1/capabilities reports actual tokens, routes and unavailable features. There are no tenant order endpoints, USD limits, third-party wallet adapters or production execution endpoints in this release. Existing shared-demo MCP tools are documented separately from the scoped API.</p>
+      <p>GET /v1/capabilities reports actual tokens, routes and unavailable features. There are no tenant order endpoints, third-party wallet adapters or production execution endpoints in this release. Existing shared-demo MCP tools are documented separately from the scoped API.</p>
     </main><Footer />
   </>;
 }

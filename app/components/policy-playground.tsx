@@ -14,6 +14,9 @@ export function PolicyPlayground() {
   const [dailyWrapCap, setDailyWrapCap] = useState("0.2");
   const [protocol, setProtocol] = useState("");
   const [outputs, setOutputs] = useState("");
+  const [usdEnabled, setUsdEnabled] = useState(false);
+  const [maxTradeUSD, setMaxTradeUSD] = useState("10");
+  const [dailyLimitUSD, setDailyLimitUSD] = useState("20");
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const started = useRef(false);
@@ -22,6 +25,7 @@ export function PolicyPlayground() {
   };
   const valid = /^[0-9]{1,18}(\.[0-9]{1,18})?$/.test(wrapCap) && /^[0-9]{1,18}(\.[0-9]{1,18})?$/.test(cap) && /^[0-9]{1,18}(\.[0-9]{1,18})?$/.test(amount)
     && (!dailyEnabled || (/^[0-9]{1,18}(\.[0-9]{1,18})?$/.test(dailyCap) && /^[0-9]{1,18}(\.[0-9]{1,18})?$/.test(dailyWrapCap)))
+    && (!usdEnabled || (/^[0-9]{1,12}(\.[0-9]{1,6})?$/.test(maxTradeUSD) && /^[0-9]{1,12}(\.[0-9]{1,6})?$/.test(dailyLimitUSD)))
     && Number.isInteger(slippage) && slippage >= 0 && slippage <= 10000;
   const units = (value: string) => { const [whole, fraction = ""] = value.split("."); return BigInt(whole + fraction.padEnd(18, "0")); };
   const rejected = valid && (units(amount) > units(cap) || (dailyEnabled && units(amount) > units(dailyCap)));
@@ -36,6 +40,7 @@ export function PolicyPlayground() {
           dailyTokenCap: dailyEnabled ? { WBNB: dailyCap, BNB: dailyWrapCap } : {},
           allowedOutputTokens: outputs ? outputs.split(",") : null,
           allowedProtocols: protocol ? [protocol, "WBNB.deposit"] : null,
+          maxTradeUSD: usdEnabled ? maxTradeUSD : null, dailyLimitUSD: usdEnabled ? dailyLimitUSD : null,
         } }),
         signal: AbortSignal.timeout(15000), redirect: "error", cache: "no-store",
       });
@@ -58,16 +63,21 @@ export function PolicyPlayground() {
             <label className="field"><span>Maximum wrap amount · BNB</span><input aria-label="Maximum wrap amount" inputMode="decimal" value={wrapCap} onChange={event => { begin(); setWrapCap(event.target.value); }} /></label>
             <label className="field"><span>Maximum slippage · basis points</span><input aria-label="Maximum slippage" type="number" min="0" max="10000" step="1" value={Number.isNaN(slippage) ? "" : slippage} onChange={event => { begin(); setSlippage(event.target.valueAsNumber); }} /></label>
           </div>
-          <label className="field"><span><input type="checkbox" checked={dailyEnabled} onChange={event => { begin(); setDailyEnabled(event.target.checked); }} /> Enable daily token budgets</span></label>
-          {dailyEnabled && <div className="field-grid">
+          <label className="budget-toggle"><input type="checkbox" checked={dailyEnabled} onChange={event => { begin(); setDailyEnabled(event.target.checked); }} /><span>Enable daily token budgets</span></label>
+          {dailyEnabled && <div className="field-grid constraint-grid">
             <label className="field"><span>Daily input budget · WBNB</span><input aria-label="Daily WBNB budget" inputMode="decimal" value={dailyCap} onChange={event => { begin(); setDailyCap(event.target.value); }} /></label>
             <label className="field"><span>Daily wrap budget · BNB</span><input aria-label="Daily BNB budget" inputMode="decimal" value={dailyWrapCap} onChange={event => { begin(); setDailyWrapCap(event.target.value); }} /></label>
           </div>}
-          <div className="field-grid">
+          <label className="budget-toggle"><input type="checkbox" checked={usdEnabled} onChange={event => { begin(); setUsdEnabled(event.target.checked); }} /><span>Enable USD input budgets</span></label>
+          {usdEnabled && <div className="field-grid constraint-grid">
+            <label className="field"><span>Maximum input value · USD</span><input aria-label="Maximum trade USD" inputMode="decimal" value={maxTradeUSD} onChange={event => { begin(); setMaxTradeUSD(event.target.value); }} /></label>
+            <label className="field"><span>Daily input budget · USD</span><input aria-label="Daily USD budget" inputMode="decimal" value={dailyLimitUSD} onChange={event => { begin(); setDailyLimitUSD(event.target.value); }} /></label>
+          </div>}
+          <div className="field-grid constraint-grid">
             <label className="field"><span>Permitted output tokens</span><select aria-label="Permitted output tokens" value={outputs} onChange={event => { begin(); setOutputs(event.target.value); }}><option value="">All configured tokens</option><option value="WBNB,USDT">WBNB and USDT</option><option value="WBNB">WBNB only</option></select></label>
             <label className="field"><span>Permitted swap provider</span><select aria-label="Permitted swap provider" value={protocol} onChange={event => { begin(); setProtocol(event.target.value); }}><option value="">All configured providers</option>{["PancakeSwap V3", "PancakeSwap V2", "Uniswap V3", "Uniswap V2"].map(name => <option key={name} value={name}>{name}</option>)}</select></label>
           </div>
-          <p className="fine-print">30 basis points = 0.3%. Daily budgets count maximum authorized inputs per UTC day; unresolved executions keep their reservations. USD limits are unavailable. Wrapping stays enabled when selecting a swap provider.</p>
+          <p className="fine-print">30 basis points = 0.3%. Daily budgets count maximum authorized inputs per UTC day; unresolved executions keep their reservations. USD budgets use fresh oracle reference values for inputs, excluding gas and fees. Missing prices block execution. Wrapping stays enabled when selecting a swap provider.</p>
         </div>
         <div className="request-editor">
           <div className="panel-title"><span><Icon name="agent" /> Agent request preview</span><span className="micro-label">LOCAL PREVIEW</span></div>
