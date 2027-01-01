@@ -348,8 +348,9 @@ export default function Home() {
               <span className="badge badge-neutral">Planned architecture</span>
               <h3>Composable integrations</h3>
               <p>
-                PancakeSwap and Uniswap routes in the BSC fork. Privy, Safe,
-                and CoW adapters remain planned. Tenant LIMIT and STOP_LOSS
+                PancakeSwap and Uniswap routes in the BSC fork. SDK 0.3 supports
+                supplied EIP-1193 and Privy-compatible providers. Hosted Privy,
+                Safe and CoW remain planned. Tenant LIMIT and STOP_LOSS
                 orders use the externally signed fork API.
               </p>
             </div>

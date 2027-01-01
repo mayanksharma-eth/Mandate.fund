@@ -38,7 +38,7 @@ export default function DocsPage() {
       <p>Policy updates and revocations require the current version. Either invalidates pending intents tied to the old version. A transaction already admitted or sent cannot be revoked retroactively.</p>
       <h2 id="execution-path">From intent to authorized execution</h2>
       <p>Create a policy → evaluate a request → create an intent for your external wallet → simulate → prepare EIP-712 data → review and sign in your wallet → submit the signature → execute once → retrieve the record.</p>
-      <p>The SDK exposes a WalletAdapter interface and an EIP-1193 example for an already-connected wallet. The API verifies the named wallet’s signature; a developer credential cannot replace it. Raw signed amounts and nonces stay integer strings.</p>
+      <p>SDK 0.3 exports createEip1193Adapter and createPrivyAdapter for an already-connected supplied provider. They bind an account on chain 31337 and check the account/network before and after signing. The Privy-compatible adapter uses your existing authenticated integration; it does not provision a hosted Privy account. The API verifies the named wallet’s signature; a developer credential cannot replace it. Raw signed amounts and nonces stay integer strings.</p>
       <p>Keep an idempotency key in your application’s request journal. The SDK never automatically retries mutations. If status is UNKNOWN or EXECUTING, inspect the intent and chain before any further action.</p>
       <h2 id="security-model">Enforcement and evidence</h2>
       <p>Swap policies are enforced at the backend’s signature, policy and nonce checkpoint. They do not restrict a wallet using unrelated software. Existing Permit2 orders independently enforce signed order terms, oracle triggers, router restrictions and minimum output in the order contract.</p>
@@ -50,7 +50,8 @@ export default function DocsPage() {
         <tr><td>External-wallet swap/wrap, simulation, records</td><td>Fork-only developer API</td></tr>
         <tr><td>PancakeSwap / Uniswap V2 and V3</td><td>Existing BSC-fork routes</td></tr>
         <tr><td>Limit / stop-loss orders</td><td>Tenant HTTP API with external Permit2 signatures; fork only</td></tr>
-        <tr><td>Safe, Privy, CoW</td><td>Not implemented or tested</td></tr>
+        <tr><td>Supplied EIP-1193 / Privy-compatible provider</td><td>SDK 0.3 adapters; existing authenticated wallet required</td></tr>
+        <tr><td>Safe, hosted Privy provisioning, CoW</td><td>Unavailable</td></tr>
         <tr><td>MCP</td><td>Existing shared-demo SSE tools; no tenant authentication</td></tr>
         <tr><td>Mainnet and independent audit</td><td>No production readiness or audit claimed</td></tr>
       </tbody></table>

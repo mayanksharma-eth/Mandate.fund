@@ -16,7 +16,7 @@ export default function ApiPage() {
       <span className="eyebrow"><span />API REFERENCE / FORK SANDBOX</span>
       <h1>An explicit contract<br />for agent authority.</h1>
       <p className="document-lead">These routes use the backend policy engine and wallet services at demo.mandate.fund. Check capabilities before using an optional feature.</p>
-      <div className="notice"><p>Published SDK: mandate-fund-sdk@0.2.0. Application credentials grant scoped API access. Financial execution also requires your external wallet’s signature on chain 31337. Tenant orders currently use HTTP.</p></div>
+      <div className="notice"><p>Published SDK: mandate-fund-sdk@0.3.0. Application credentials grant scoped API access. Financial execution also requires your external wallet’s signature on chain 31337. Tenant orders currently use HTTP.</p></div>
       <DeveloperPlayground />
       <h2>Authentication</h2>
       <p>Send Authorization: Bearer with a provisioned developer credential. Scope and tenant ownership are checked separately. Guest session credentials can read/evaluate their locked policy and run the external-wallet lifecycle. They cannot create, modify or revoke policies, and every execution still requires the wallet signature.</p>
@@ -41,7 +41,7 @@ export default function ApiPage() {
       <h2>Tenant orders</h2>
       <p>Create immutable terms under an owned policy, prepare and review the Permit2 witness, sign in the named external EOA, submit the signature, then activate once. Activation reserves the shared token/USD budget before setting allowance. The solver checks the current policy, permitted routes, signed trigger and minimum output before filling.</p>
       <p>An active cancellation first prepares a fresh CancelOrder wallet proof, then submits its challengeId and signature. Budget is released only after confirmed nonce invalidation and settlement inspection. UNKNOWN and interrupted operations retain their holds; retrieve status before any further action. Orders from another tenant return 404 and never appear in shared-demo history.</p>
-      <p>The published SDK 0.2 has no order methods. Use the HTTP endpoints above and the <a href="https://github.com/mayanksharma-eth/agent-wallet-bsc/blob/main/docs/developer/TENANT_ORDERS.md" target="_blank" rel="noopener noreferrer">complete request and signature lifecycle</a>.</p>
+      <p>The published SDK 0.3 has no order methods. Use the HTTP endpoints above and the <a href="https://github.com/mayanksharma-eth/agent-wallet-bsc/blob/main/docs/developer/TENANT_ORDERS.md" target="_blank" rel="noopener noreferrer">complete request and signature lifecycle</a>.</p>
     </main><Footer />
   </>;
 }
