@@ -119,5 +119,59 @@ export const API_ROUTES = [
     "path": "/v1/executions/{id}/receipt",
     "summary": "Read tenant application record and captured RPC transaction evidence",
     "access": "Requires scope `executions:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/auth/challenge",
+    "summary": "Create a five-minute domain/chain-bound EOA ownership challenge",
+    "access": "Public sandbox endpoint"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/auth/verify",
+    "summary": "Consume an EOA ownership proof once; return a one-hour management session",
+    "access": "Public sandbox endpoint"
+  },
+  {
+    "method": "POST",
+    "path": "/v1/auth/logout",
+    "summary": "Revoke the current management session",
+    "access": "Requires scope `keys:manage`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/keys",
+    "summary": "List own application key metadata without secrets",
+    "access": "Requires scope `keys:manage`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/keys",
+    "summary": "Create a scoped 1–90 day application key; secret shown once",
+    "access": "Requires keys:manage. Application keys cannot receive this scope. Reusing the creation key returns 409, never a cached secret. If the original response was lost, list and revoke that credential before creating another."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/keys/{id}/revoke",
+    "summary": "Immediately revoke an own application key",
+    "access": "Requires scope `keys:manage`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/sandbox/funding/challenge",
+    "summary": "Challenge ownership of an external EOA for disposable fork funds",
+    "access": "Requires scope `sandbox:fund`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/sandbox/funding",
+    "summary": "Fund the proven external wallet from a separate disposable fork account",
+    "access": "Requires scope `sandbox:fund`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/sandbox/funding",
+    "summary": "Retrieve this guest session funding admission/status",
+    "access": "Requires scope `sandbox:fund`. Tenant ownership is checked independently."
   }
 ] as const;

@@ -58,7 +58,7 @@ export function PolicyPlayground() {
         </div>
       </div>
       <div className="playground-footer"><p><Icon name="code" size={15} /> Your validated configuration stays in your session.</p><button type="button" className="button button-primary button-small" disabled={pending || !valid} onClick={open}>{pending ? "Creating your sandbox session…" : "Test this policy in the sandbox"}<Icon name="external" size={14} /></button></div>
-      <p className="playground-note" role="status">{error || "A single-use link expires after five minutes. Your policy-locked sandbox session lasts one hour. Bring an external wallet with fork balances; wallet funding is unavailable."}</p>
+      <p className="playground-note" role="status">{error || "A single-use link expires after five minutes. Your policy-locked sandbox session lasts one hour. Create a disposable browser wallet or connect an external wallet in the sandbox, then request test funds."}</p>
     </div>
   );
 }

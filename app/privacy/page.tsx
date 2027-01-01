@@ -36,8 +36,20 @@ export default function PrivacyPage() {
           and can be redeemed once. The sandbox keeps its policy-locked session credential
           in tab-scoped sessionStorage. If you connect an external wallet, the backend
           stores its intent, explicit signature until execution, and execution
-          record under your session; wallet keys never leave the wallet and no
-          wallet funding is performed.
+          record under your session. External wallet keys never leave that wallet.
+          The optional disposable wallet generates a test key in page memory,
+          never sends it to the server, and loses it on reload. Ownership-proven
+          fork funding records the receiving address, admission status and
+          transaction evidence separately from analytics.
+        </p>
+        <h2>Developer sign-in and application keys</h2>
+        <p>
+          Developer sign-in uses a five-minute wallet ownership challenge and a
+          one-hour management session. The backend stores wallet-bound ownership
+          challenges, hashed credentials, key names, scopes, expiry and revocation
+          metadata. Application secrets are shown once and never retained in key
+          listings or the page’s browser storage. Signing in or creating a key
+          grants no independent permission to spend from a wallet.
         </p>
         <h2>Analytics events</h2>
         <p>
