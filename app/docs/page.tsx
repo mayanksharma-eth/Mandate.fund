@@ -34,7 +34,7 @@ export default function DocsPage() {
   "perTradeCap": { "WBNB": "1" }
 }`}</code></pre>
       <p>Amounts are decimal strings in the sold token’s units. A missing sell-token cap blocks that token. Output-token and router allowlists come from the backend. Thirty basis points equals 0.3%.</p>
-      <p>Evaluation is a policy preflight. It does not fetch a market quote or grant wallet authority. USD valuation, daily limits, tenant protocol selection, automatic approval thresholds and transfers are unavailable.</p>
+      <p>Evaluation is a policy preflight. It does not fetch a market quote or grant wallet authority. Daily token budgets and output/provider restrictions are enforced at admission. USD valuation, automatic approval thresholds and transfers are unavailable.</p>
       <p>Policy updates and revocations require the current version. Either invalidates pending intents tied to the old version. A transaction already admitted or sent cannot be revoked retroactively.</p>
       <h2 id="execution-path">From intent to authorized execution</h2>
       <p>Create a policy → evaluate a request → create an intent for your external wallet → simulate → prepare EIP-712 data → review and sign in your wallet → submit the signature → execute once → retrieve the record.</p>

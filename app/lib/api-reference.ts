@@ -173,5 +173,23 @@ export const API_ROUTES = [
     "path": "/v1/sandbox/funding",
     "summary": "Retrieve this guest session funding admission/status",
     "access": "Requires scope `sandbox:fund`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/policies/{id}/constraints",
+    "summary": "Read optional daily token/output/protocol constraints",
+    "access": "Requires scope `policies:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "PATCH",
+    "path": "/v1/policies/{id}/constraints",
+    "summary": "Replace optional constraints and increment policy version; existing basic updates preserve them",
+    "access": "Requires scope `policies:write`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/policies/{id}/spending",
+    "summary": "Read conservative authorized-input accounting; not actual spend or balances",
+    "access": "Requires scope `policies:read`. Tenant ownership is checked independently."
   }
 ] as const;

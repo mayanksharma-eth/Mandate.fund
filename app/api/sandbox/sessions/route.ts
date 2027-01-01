@@ -28,7 +28,7 @@ export async function POST(request: Request) {
     for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.byteLength; }
     input = JSON.parse(new TextDecoder().decode(bytes));
   } catch { return respond({ error: "Invalid JSON" }, 400); }
-  if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).length !== 1 || !("policy" in input))
+  if (!input || typeof input !== "object" || Array.isArray(input) || Object.keys(input).some(key => !["policy", "constraints"].includes(key)) || !("policy" in input))
     return respond({ error: "Send a policy configuration" }, 400);
   const base = process.env.MANDATE_API_BASE_URL ?? "https://demo.mandate.fund";
   if (!base) return respond({ error: "Sandbox onboarding is not configured yet. Use the separate trading demo or try again later." }, 503);

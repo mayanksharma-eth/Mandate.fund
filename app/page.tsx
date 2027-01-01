@@ -477,7 +477,7 @@ export default function Home() {
               ],
               [
                 "Known limitations & responsible disclosure",
-                "USD valuation, daily spend accounting, tenant stop-loss/limit orders and production execution are unavailable. Request a private channel from the maintainer before sharing sensitive findings.",
+                "USD valuation, tenant stop-loss/limit orders and production execution are unavailable. Request a private channel from the maintainer before sharing sensitive findings.",
               ],
             ].map(([title, body]) => (
               <details key={title}>

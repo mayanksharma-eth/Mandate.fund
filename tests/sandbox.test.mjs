@@ -65,3 +65,15 @@ test("production onboarding defaults to the existing first-party sandbox", async
   assert.equal(result.status, 200);
   assert.equal((await result.json()).redirectUrl, redirectUrl);
 });
+
+
+test("optional session constraints are forwarded without credentials; unknown top-level fields fail closed", async () => {
+  const input = { ...valid, constraints: { dailyTokenCap: { WBNB: "0.02" }, allowedProtocols: ["PancakeSwap V2"] } };
+  let sent = 0;
+  const { POST } = route(async (_url, options) => {
+    sent++; assert.deepEqual(JSON.parse(options.body), input); assert.equal(options.headers.Authorization, undefined);
+    return Response.json({ redirectUrl: "https://demo.mandate.fund/sandbox.html#session=" + "a".repeat(64), mode: "policy_locked" });
+  });
+  assert.equal((await POST(request(input))).status, 200);
+  assert.equal((await POST(request({ ...input, tenant: "foreign" }))).status, 400); assert.equal(sent, 1);
+});
