@@ -1,6 +1,6 @@
 # Mandate.fund
 
-The Next.js landing site for Mandate: policy and execution infrastructure for AI agents operating on-chain. The public demonstration uses an Anvil fork of BNB Smart Chain with test funds. This repository does not contain the demo application, execution contracts, a published SDK. It connects to the live versioned sandbox API in the backend repository.
+The Next.js landing site for Mandate: policy and execution infrastructure for AI agents operating on-chain. The public demonstration uses an Anvil fork of BNB Smart Chain with test funds. This repository does not contain the demo application, execution contracts, the backend SDK source. It connects to the live versioned sandbox API in the backend repository.
 
 ## Run
 
@@ -55,7 +55,7 @@ The form sends an email confirmation to the submitted address with an optional e
 
 - The hero and risk scenarios are illustrative. The policy playground creates a real, isolated backend session and displays actual decisions after handoff.
 - Caps use sold-token units; no pricing feed, rolling daily ledger or USD valuation is connected.
-- SDK and REST examples match the implemented v1 API. The TypeScript package remains private and unpublished.
+- SDK and REST examples match the implemented v1 API. The TypeScript package is published on npm as `mandate-fund-sdk`.
 - Contract source, addresses, independently enforced fields, deployment networks, revocation behavior and independent audit must be supplied and verified before production claims are made.
 - The architecture distinguishes application-side checks from potential contract checks. No mainnet, guaranteed-price, guaranteed-execution or MEV-protection claim is made.
 - The system status section is availability information, not a live uptime monitor.
@@ -98,7 +98,7 @@ backends produce an actionable error, never a fabricated session.
 
 The developer API reference is generated from the backend OpenAPI contract:
 `node scripts/sync-api-reference.mjs ../Wallet-Guard/src/main/resources/static/developer-openapi.json`.
-The local SDK is in `../Wallet-Guard/sdk`; it is private and unpublished.
+The SDK source is in `../Wallet-Guard/sdk`; install the published package with `npm install mandate-fund-sdk`.
 
 
 ## Public deployment verification

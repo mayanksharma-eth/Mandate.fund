@@ -1,6 +1,6 @@
 export const EXAMPLES = {
-  TypeScript: `// Local SDK build: see the quickstart. Package is unpublished.
-import { Mandate } from "@mandate/sdk";
+  TypeScript: `// npm install mandate-fund-sdk
+import { Mandate } from "mandate-fund-sdk";
 
 const mandate = new Mandate({
   environment: "sandbox",

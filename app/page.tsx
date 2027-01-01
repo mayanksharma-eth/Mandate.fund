@@ -341,7 +341,7 @@ export default function Home() {
               <h3>Developer interface</h3>
               <p>
                 Versioned policy and external-wallet swap endpoints in the
-                existing backend. Local TypeScript SDK; unpublished package.
+                existing backend. Published TypeScript SDK: mandate-fund-sdk.
               </p>
             </div>
             <div>
