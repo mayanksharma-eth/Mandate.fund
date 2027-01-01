@@ -349,7 +349,8 @@ export default function Home() {
               <h3>Composable integrations</h3>
               <p>
                 PancakeSwap and Uniswap routes in the BSC fork. Privy, Safe,
-                CoW and tenant order adapters are not implemented.
+                and CoW adapters remain planned. Tenant LIMIT and STOP_LOSS
+                orders use the externally signed fork API.
               </p>
             </div>
           </div>
@@ -477,7 +478,7 @@ export default function Home() {
               ],
               [
                 "Known limitations & responsible disclosure",
-                "Tenant stop-loss/limit orders and production execution are unavailable. Request a private channel from the maintainer before sharing sensitive findings.",
+                "Tenant stop-loss/limit orders run on the private fork with external wallet signatures. Production execution is unavailable. Request a private channel from the maintainer before sharing sensitive findings.",
               ],
             ].map(([title, body]) => (
               <details key={title}>

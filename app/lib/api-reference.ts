@@ -191,5 +191,47 @@ export const API_ROUTES = [
     "path": "/v1/policies/{id}/spending",
     "summary": "Read conservative authorized-input accounting; not actual spend or balances",
     "access": "Requires scope `policies:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/orders",
+    "summary": "Draft an externally authorized tenant LIMIT or STOP_LOSS order",
+    "access": "Requires scope `orders:write`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/orders",
+    "summary": "List own orders without signatures",
+    "access": "Requires scope `orders:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/orders/oracles",
+    "summary": "Read exact verified TWAPs; unavailable pools have available=false and no prices",
+    "access": "Requires scope `orders:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "GET",
+    "path": "/v1/orders/{id}",
+    "summary": "Read own order, spending admission and RPC observations",
+    "access": "Requires scope `orders:read`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/orders/{id}/authorize",
+    "summary": "Prepare Permit2 witness or submit the named EOA signature",
+    "access": "Requires scope `orders:authorize`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/orders/{id}/activate",
+    "summary": "Reserve shared token/USD budget and activate once",
+    "access": "Requires scope `orders:execute`. Tenant ownership is checked independently."
+  },
+  {
+    "method": "POST",
+    "path": "/v1/orders/{id}/cancel",
+    "summary": "Discard inactive draft, prepare wallet cancellation proof, or invalidate nonce once",
+    "access": "Requires scope `orders:cancel`. Tenant ownership is checked independently."
   }
 ] as const;

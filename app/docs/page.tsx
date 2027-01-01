@@ -49,7 +49,7 @@ export default function DocsPage() {
         <tr><td>Policies, evaluation, isolated sessions</td><td>Implemented backend API</td></tr>
         <tr><td>External-wallet swap/wrap, simulation, records</td><td>Fork-only developer API</td></tr>
         <tr><td>PancakeSwap / Uniswap V2 and V3</td><td>Existing BSC-fork routes</td></tr>
-        <tr><td>Limit / stop-loss orders</td><td>Shared owner-controlled demo only; no tenant API</td></tr>
+        <tr><td>Limit / stop-loss orders</td><td>Tenant HTTP API with external Permit2 signatures; fork only</td></tr>
         <tr><td>Safe, Privy, CoW</td><td>Not implemented or tested</td></tr>
         <tr><td>MCP</td><td>Existing shared-demo SSE tools; no tenant authentication</td></tr>
         <tr><td>Mainnet and independent audit</td><td>No production readiness or audit claimed</td></tr>
